@@ -1,35 +1,62 @@
-# CO2 Emissions - Linear Regression-level.2 🚀
+# CO2 Emissions - Linear Regression, Level 2 🚀
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-orange)
 ![Pandas](https://img.shields.io/badge/Pandas-white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-**Practical Linear Regression in action**: Built a clean model to predict CO2 emissions using real-world factors like engine size, cylinders, and fuel consumption. No fluff – just solid preprocessing, training, and prediction.
+**Practical Linear Regression in action:** predict CO2 emissions (g/km) from engine size, number of cylinders and fuel consumption, using a real dataset.
 
-## About
-This project puts Linear Regression to work on a CO2 emissions dataset.  
-I handled data cleaning, feature selection, train/test split, model training, and made predictions on new data – all with scikit-learn and pandas.  
-Simple, readable, and built to perform. Next levels will go deeper and stronger.
+## Dataset
 
-Results
+`co2.csv` — 500 rows, 4 columns, no missing values.
 
-.  Model trained on key features: engine size, cylinders, fuel consumption
-.  Predictions made on custom input data
-.  Clean output with real-world meaning
+| Column | Meaning |
+|---|---|
+| `engine` | Engine size (L) |
+| `cylandr` | Number of cylinders (spelled `cylandr` in the file) |
+| `fuelcomb` | Fuel consumption (L/100 km) |
+| `out1` | CO2 emissions (g/km) — the target |
 
-Tech Stack
+Note: the file contains 214 duplicate rows (286 unique rows out of 500). They were kept as-is, so the results below are reproducible from the file in this repo.
 
-.  Python
-.  Pandas & NumPy
-.  Scikit-learn
-.  Seaborn & Matplotlib
+## What the notebook does
 
-License
+1. Loads `co2.csv` and inspects it (`head`, `describe`, missing values, duplicates)
+2. Plots the distribution of CO2 emissions and checks correlations
+3. Trains a `LinearRegression` model on `engine`, `cylandr`, `fuelcomb`
+4. Evaluates it on a 20% test set (`random_state=42`)
+5. Predicts CO2 for a new car: engine 1.8 L, 4 cylinders, 9.0 L/100 km → **about 200.3 g/km**
 
-Released under the MIT License – free to use and modify.
+## Results
 
-Contact
+With `test_size=0.2` and `random_state=42`:
 
-.  GitHub: @Hiwa-Forge
-.  Star ⭐ this repo if you like clean, working code.
+- **R²: 0.8531**
+- **MAE: 22.40 g/km**
+- **RMSE: 29.64 g/km**
+- Coefficients: engine 10.38, cylinders 11.10, fuel consumption 7.45
+- Intercept: 70.20
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook sklearn-level.2.ipynb
+```
+
+## Tech Stack
+
+- Python
+- Pandas & NumPy
+- Scikit-learn
+- Seaborn & Matplotlib
+
+## License
+
+Released under the MIT License — free to use and modify.
+
+## Contact
+
+- GitHub: @Hiwa-Forge
+- Star ⭐ this repo if you like clean, working code.
